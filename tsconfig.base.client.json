@@ -1,0 +1,11 @@
+{
+  // Client compiler shape: browser library API plus React JSX on top of the
+  // standalone base. Package sources provide their own CSS Modules declaration
+  // (src/client/css-modules.d.ts), so no DSH ambient type roots are needed.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2024", "DOM", "DOM.Iterable", "ESNext.Disposable"],
+    "types": ["node"]
+  }
+}

@@ -1,0 +1,17 @@
+# This plugin is a single-package workspace. Every @deepseek-ai/* dependency
+# resolves from npm at the versions in package.json; nothing links into a
+# vendored harness checkout.
+packages:
+  - .
+
+nodeLinker: hoisted
+autoInstallPeers: false
+
+# Nothing here ships a native payload. `protobufjs` is a transitive Feishu SDK
+# dependency whose postinstall only generates its reflection metadata; allow it
+# so pnpm does not fail the install with an ignored-build error.
+onlyBuiltDependencies:
+  - protobufjs
+
+allowBuilds:
+  protobufjs: true
