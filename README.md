@@ -83,4 +83,4 @@ Every message starts with a source line and a copyable reply target:
   OneBot settings.
 
 This package is published standalone from [TriSeTide/dsh-hoarding-calico](https://github.com/TriSeTide/dsh-hoarding-calico).
-Its host contract documentation lives in the Elysia-Harness repository (`docs/hoarding-calico.zh.md`).
+Its host contract documentation lives in the Elysia-Harness repository (docs/hoarding-calico.zh.md: https://github.com/TriSeTide/Elysium-Harness/blob/master/docs/plugins/hoarding-calico.zh.md).

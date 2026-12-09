@@ -2,7 +2,6 @@
   "name": "@elysium/hoarding-calico",
   "description": "Elysium/Hoarding-Calico (掠集之兽): unified Feishu / KOOK / QQ(NapCat) inbound messages, one channel_reply tool, managed and standalone modes",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
@@ -106,5 +105,13 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TriSeTide/dsh-hoarding-calico.git"
+  },
+  "homepage": "https://github.com/TriSeTide/dsh-hoarding-calico#readme"
 }
