@@ -34,7 +34,7 @@ Hoarding-Calico is a DSH plugin that connects to Feishu, KOOK, and QQ(NapCat) fr
 
 - Parses text and images into content with a source line (`[source] Feishu · account … · conversation … · message … · sender …`) followed by a copyable `[reply target]` JSON.
 - Deduplicates by channel message id, so one message is processed once.
-- In standalone mode it batches consecutive messages within `batchMs`/`maxWaitMs`, writes a durable delivery queue, and delivers to the target DSH session; failed sends stay queued for retry.
+- It batches consecutive messages within `batchMs`/`maxWaitMs`, writes a durable delivery queue, and delivers to the target DSH session; failed sends stay queued for retry.
 - Keeps recent inbound and recent conversation views for reply-target validation and the overview tab.
 
 ### Reply tool
@@ -55,16 +55,15 @@ It returns `{ ok, messageId?, error? }`. By default it asks for approval through
 
 **Settings → Message inbound** (slot `settings.section`):
 
-- Overview: mode, pending/delivery counts, recent conversations.
+- Overview: pending/delivery counts, recent conversations.
 - Feishu / KOOK / QQ tabs: account CRUD, connection status, test connection, credential-configured indicator.
 - QQ helpers: discover local NapCat, QR login, one-click OneBot setup.
-- Subscriptions: channel/account/scope and target DSH session in standalone mode.
+- Subscriptions: channel/account/scope and target DSH session.
 - Setup guide: Feishu, KOOK, and QQ permissions and steps.
 
-### Runtime modes
+### Delivery
 
-- **Standalone (default)**: the plugin owns subscriptions, batching, and the delivery queue, and delivers into a DSH session; it needs the host `sessionController` (and optional `sessionQuery` for the session picker).
-- **Managed (optional)**: when the host provides a `daybreakSentinel` service, the plugin can register the three channel message types as subscribable events (`hoarding-calico.feishu.message`, `hoarding-calico.kook.message`, `hoarding-calico.qq.message`) and that service handles distribution; without it the plugin stays standalone. Managed mode does not use local subscriptions.
+The plugin owns subscriptions, batching, and the delivery queue, and delivers into a DSH session; it needs the host `sessionController` (and optional `sessionQuery` for the session picker).
 
 ## Requirements
 
@@ -73,7 +72,7 @@ It returns `{ ok, messageId?, error? }`. By default it asks for approval through
 | DSH | `>=0.2.2-rc.5 <0.3.0` |
 | Node.js | `>=24.9.0` |
 | Required services | `attachments`, `credentials` |
-| Optional services | `sessionController` / `sessionQuery` (standalone delivery and session picker), `daybreakSentinel` (managed mode only) |
+| Optional services | `sessionController` / `sessionQuery` (delivery and session picker) |
 | Network | Reachable Feishu Open Platform / KOOK API; a local NapCat for QQ |
 
 ## Install
@@ -107,7 +106,7 @@ dsh plugin --profile <profile> add link:/absolute/path/to/dsh-hoarding-calico
 | Field | Default | Meaning |
 |---|---|---|
 | `stateDir` | required | Absolute state directory; the document is `<stateDir>/hoarding-calico-state.json` |
-| `batchMs` | `1000` | Standalone batch quiet window (ms) |
+| `batchMs` | `1000` | Inbound batch quiet window (ms) |
 | `maxWaitMs` | `5000` | Maximum wait for one batch (ms) |
 | `maxPending` | `200` | Inbound pending-queue cap |
 | `maxRecentInbound` | `500` | Recent inbound cap used for reply-target validation |
@@ -123,10 +122,7 @@ dsh plugin --profile <profile> add link:/absolute/path/to/dsh-hoarding-calico
    - QQ: mode (`reverse` = NapCat dials this plugin, `direct` = this plugin dials NapCat), `host`, `port`, `QQ number`, `NapCat WebUI URL`, OneBot `access token`, `WebUI token`.
 3. **Verify**: save, click Test connection, then send a private or group message.
 4. **QQ helpers (optional)**: discover local NapCat → use it; QR login; or one-click setup, which writes the `elyh-hoarding-calico` OneBot client.
-5. **Create delivery**:
-   - Standalone: add a subscription with channel, account (or all), scope (all / private / group / specific conversation ids), and a target DSH session. Messages arrive as session input and may trigger a turn.
-   - Managed (optional): requires the `daybreakSentinel` service; the service distributes the three event types and local subscriptions stop applying.
-6. **Mode switches** are refused while deliveries are pending; if the managed service disappears, switch back to standalone manually.
+5. **Create delivery**: add a subscription with channel, account (or all), scope (all / private / group / specific conversation ids), and a target DSH session. Messages arrive as session input and may trigger a turn.
 
 ### How the model replies
 

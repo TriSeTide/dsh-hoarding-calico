@@ -34,7 +34,7 @@ Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCa
 
 - 统一解析文本与图片，生成带来源行的内容：`[来源] 飞书 · 账号 … · 会话 … · 消息 … · 发送者 …`，下一行是可直接复制的 `[回复对象]` JSON。
 - 同一条入站消息只处理一次（按渠道消息 id 去重）。
-- 独立模式下按 `batchMs`/`maxWaitMs` 合并连续消息，写入耐久待投递队列后进入目标 DSH 会话；发送失败保留在队列中重试。
+- 按 `batchMs`/`maxWaitMs` 合并连续消息，写入耐久待投递队列后进入目标 DSH 会话；发送失败保留在队列中重试。
 - 维护最近入站与最近会话视图，供回复目标校验和设置页概览使用。
 
 ### 回复工具
@@ -55,16 +55,15 @@ Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCa
 
 **设置 → 消息入站**（slot `settings.section`）提供：
 
-- 概览：运行模式、待处理/待投递数量、最近会话。
+- 概览：待处理/待投递数量、最近会话。
 - 飞书 / KOOK / QQ 标签：账号的增删改、连接状态、测试连接、凭据是否已配置。
 - QQ 辅助：自动发现本机 NapCat、扫码登录、一键接入 NapCat 的 OneBot 配置。
-- 订阅：独立模式下的渠道/账号/会话范围与目标 DSH 会话。
+- 订阅：渠道/账号/会话范围与目标 DSH 会话。
 - 配置教程：飞书、KOOK、QQ 的权限与操作步骤。
 
-### 运行模式
+### 投递
 
-- **独立模式（默认）**：插件自己维护订阅、批处理与待投递队列，把消息投递到指定的 DSH 会话；只需要宿主提供 `sessionController`（可选 `sessionQuery` 用于会话列表）。
-- **托管模式（可选）**：当宿主提供 `daybreakSentinel` 服务时，可以把三个渠道的消息注册为可订阅事件类型（`hoarding-calico.feishu.message`、`hoarding-calico.kook.message`、`hoarding-calico.qq.message`），由该服务负责分发；没有这个服务时插件保持独立模式。托管模式不使用本地订阅。
+插件自己维护订阅、批处理与待投递队列，把消息投递到指定的 DSH 会话；只需要宿主提供 `sessionController`（可选 `sessionQuery` 用于会话列表）。
 
 ## 环境要求
 
@@ -73,7 +72,7 @@ Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCa
 | DSH | `>=0.2.2-rc.5 <0.3.0`（`engines.dsh`） |
 | Node.js | `>=24.9.0`（`engines.node`） |
 | 必备服务 | `attachments`、`credentials` |
-| 可选服务 | `sessionController`/`sessionQuery`（独立模式投递与会话选择）、`daybreakSentinel`（仅托管模式） |
+| 可选服务 | `sessionController`/`sessionQuery`（投递与会话选择） |
 | 网络 | 可访问飞书开放平台 / KOOK API；QQ 需要本机运行 NapCat |
 
 ## 安装
@@ -109,7 +108,7 @@ dsh plugin --profile <profile> add link:/absolute/path/to/dsh-hoarding-calico
 | 配置项 | 默认值 | 说明 |
 |---|---|---|
 | `stateDir` | 必填 | 状态目录绝对路径；状态文件为 `<stateDir>/hoarding-calico-state.json` |
-| `batchMs` | `1000` | 独立模式批处理静默窗口（毫秒） |
+| `batchMs` | `1000` | 入站批处理静默窗口（毫秒） |
 | `maxWaitMs` | `5000` | 一批消息的最大等待（毫秒） |
 | `maxPending` | `200` | 入站待处理队列上限 |
 | `maxRecentInbound` | `500` | 最近入站记录上限（回复目标校验基于它） |
@@ -127,10 +126,7 @@ dsh plugin --profile <profile> add link:/absolute/path/to/dsh-hoarding-calico
    - QQ：连接方式（`reverse` = NapCat 连本插件，`direct` = 本插件连 NapCat）、`host`、`port`、`QQ 号`、`NapCat WebUI 地址`、OneBot `access token`、`WebUI token`。
 3. **验证连接**：保存后点「测试连接」，状态变为「已连接」后发一条私聊或群消息确认入站。
 4. **QQ 辅助（可选）**：「自动发现本机 NapCat」→「使用这个 NapCat」；或「扫码登录 QQ」；或「一键接入 NapCat」写入/更新 `elyh-hoarding-calico` 的 OneBot 客户端配置。
-5. **建立投递**：
-   - 独立模式：在「订阅」页添加订阅，选择渠道、账号（或全部）、会话范围（全部/私聊/群聊/指定会话 ID）与目标 DSH 会话。消息进入该会话，可能触发一轮回复。
-   - 托管模式（可选）：需要 `daybreakSentinel` 服务；打开后由该服务分发三个事件类型，本地订阅不再生效。
-6. **模式切换**：还有待投递消息时切换会被拒绝；托管模式的服务消失后需要手动切回独立模式。
+5. **建立投递**：在「订阅」页添加订阅，选择渠道、账号（或全部）、会话范围（全部/私聊/群聊/指定会话 ID）与目标 DSH 会话。消息进入该会话，可能触发一轮回复。
 
 ### 模型如何回复
 
