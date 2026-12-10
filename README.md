@@ -1,4 +1,4 @@
-# @trisetide/hoarding-calico
+# hoarding-calico
 
 **显示名：** Elysium/Hoarding-Calico · 掠集之兽
 
