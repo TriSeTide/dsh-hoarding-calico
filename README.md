@@ -1,5 +1,9 @@
 # hoarding-calico · 掠集之兽
 
+> **面向 DSH 的多渠道消息入站插件**：把飞书、KOOK、QQ(NapCat) 的消息变成会话输入，并通过一个工具回复。
+
+## 这个插件是什么
+
 Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCat)，把收到的私聊与群聊消息变成 DSH 会话里的用户输入；当模型需要回复时，它调用 `channel_reply`，插件再把文本发回原渠道。整个链路只使用本机出站连接或本机监听，不需要公网回调地址，也不依赖外部消息中转服务。
 
 ## 用途
@@ -79,7 +83,7 @@ Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCa
 
 ```sh
 # 发布到 npm 之后
-dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.2
+dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.3
 
 # 直接从 GitHub 安装（仓库内已提交 lib/ 构建产物）
 dsh plugin --profile <profile> add github:TriSeTide/dsh-hoarding-calico
@@ -177,7 +181,7 @@ pnpm run bundle   # tsdown：浏览器侧 lib/client.js
 
 ## English
 
-见 [README.en.md](README.en.md)。
+[English README →](./README.en.md)
 
 ## License
 

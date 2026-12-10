@@ -1,8 +1,12 @@
 # hoarding-calico · Hoarding-Calico
 
+> **A multi-channel inbound plugin for DSH**: turn Feishu, KOOK, and QQ(NapCat) messages into session input and reply through one tool.
+
+## What this plugin is
+
 Hoarding-Calico is a DSH plugin that connects to Feishu, KOOK, and QQ(NapCat) from your machine, turns incoming private and group messages into user input for a DSH session, and sends replies back to the original chat through the `channel_reply` tool. It uses only local outbound connections or a local listener: no public callback URL and no external message relay.
 
-## Why use it
+## Use cases
 
 - **Talk to DSH from your IM client**: messages arrive in a session and replies go back to the same chat; no app switching.
 - **Use IM as DSH input/output**: private chats, group mentions, or selected group messages can all become session input.
@@ -10,7 +14,7 @@ Hoarding-Calico is a DSH plugin that connects to Feishu, KOOK, and QQ(NapCat) fr
 - **Works without a public endpoint**: Feishu long connection, KOOK Gateway, and NapCat WebSocket all run locally, which fits home PCs, intranets, and deployments without a public IP.
 - **Fits**: individuals or small teams that want DSH to handle IM messages, and developers attaching a local QQ account or bot to a session.
 
-## Benefits
+## Advantages
 
 - **One normalized inbound format**: every platform yields the same `[source]` line plus `[reply target]` JSON, so the model learns one format instead of three parsers.
 - **One reply tool with target validation**: `channel_reply` only accepts a channel/account/conversation that exists in recent inbound records; an unknown target fails with no external side effect.
@@ -73,11 +77,11 @@ The plugin owns subscriptions, batching, and the delivery queue, and delivers in
 | Optional services | `sessionController` / `sessionQuery` (delivery and session picker) |
 | Network | Reachable Feishu Open Platform / KOOK API; a local NapCat for QQ |
 
-## Install
+## Installation
 
 ```sh
 # after an npm release
-dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.2
+dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.3
 
 # straight from GitHub (lib/ build output is committed)
 dsh plugin --profile <profile> add github:TriSeTide/dsh-hoarding-calico
@@ -167,7 +171,7 @@ pnpm run bundle   # tsdown: browser lib/client.js
 
 ## 中文
 
-见 [README.md](README.md)。
+[中文 README →](./README.md)
 
 ## License
 
