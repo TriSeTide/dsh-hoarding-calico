@@ -2,6 +2,8 @@
 
 **中文定位：** Elysium/Hoarding-Calico · 掠集之兽
 
+> **套件说明**：本插件是 [Elysium-Harness](https://github.com/TriSeTide/Elysium-Harness)（ElyH）套件的一部分；在父仓库 [TriSeTide/Elysium-Harness](https://github.com/TriSeTide/Elysium-Harness) 中配合整套 ElyH 插件使用效果最佳。
+
 把飞书、KOOK 和 QQ(NapCat) 的入站消息收进 DSH/ElyH：一个统一入站管线、一个
 `channel_reply` 回复工具、一个「设置 → 消息入站」页面，以及独立模式与托管模式两种投递方式。
 

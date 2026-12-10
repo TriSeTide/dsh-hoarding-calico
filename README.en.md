@@ -2,6 +2,8 @@
 
 **Identity:** Elysium/Hoarding-Calico · 掠集之兽
 
+> **Suite note**: This plugin is part of the [Elysium-Harness](https://github.com/TriSeTide/Elysium-Harness) (ElyH) suite. It works best in the parent repository [TriSeTide/Elysium-Harness](https://github.com/TriSeTide/Elysium-Harness) together with the full set of ElyH plugins.
+
 Brings Feishu, KOOK, and QQ(NapCat) inbound messages into DSH/ElyH with one inbound
 pipeline, one `channel_reply` tool, one Settings page, and two delivery modes
 (standalone and managed).
