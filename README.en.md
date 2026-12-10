@@ -1,6 +1,4 @@
-# hoarding-calico
-
-**Display name:** Elysium/Hoarding-Calico · 掠集之兽
+# hoarding-calico · Hoarding-Calico
 
 Hoarding-Calico is a DSH plugin that connects to Feishu, KOOK, and QQ(NapCat) from your machine, turns incoming private and group messages into user input for a DSH session, and sends replies back to the original chat through the `channel_reply` tool. It uses only local outbound connections or a local listener: no public callback URL and no external message relay.
 

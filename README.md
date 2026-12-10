@@ -1,6 +1,4 @@
-# hoarding-calico
-
-**显示名：** Elysium/Hoarding-Calico · 掠集之兽
+# hoarding-calico · 掠集之兽
 
 Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCat)，把收到的私聊与群聊消息变成 DSH 会话里的用户输入；当模型需要回复时，它调用 `channel_reply`，插件再把文本发回原渠道。整个链路只使用本机出站连接或本机监听，不需要公网回调地址，也不依赖外部消息中转服务。
 
