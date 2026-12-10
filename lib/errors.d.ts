@@ -1,7 +1,7 @@
 /**
  * Typed Host failures of the Hoarding-Calico plugin.
  *
- * @module @elysium/hoarding-calico/errors
+ * @module @trisetide/hoarding-calico/errors
  */
 /** Stable error codes carried over the Remote channel. */
 export type HoardingCalicoErrorCode = 'MANAGER_UNAVAILABLE' | 'ACCOUNT_UNKNOWN' | 'ACCOUNT_DUPLICATE' | 'ACCOUNT_INVALID' | 'CONFIG_INVALID' | 'CREDENTIAL_MISSING' | 'MODE_SWITCH_PENDING' | 'SUBSCRIPTION_UNKNOWN' | 'SESSION_UNKNOWN' | 'PLATFORM_CONNECT_FAILED' | 'PLATFORM_AUTH_FAILED' | 'PLATFORM_RATE_LIMITED' | 'MESSAGE_TOO_LARGE' | 'ATTACHMENT_FAILED' | 'QQ_WEBUI_UNAVAILABLE' | 'QQ_NOT_LOGGED_IN' | 'REPLY_TARGET_UNKNOWN' | 'REPLY_TARGET_DISABLED' | 'REPLY_CONTENT_EMPTY' | 'REPLY_DELIVERY_UNKNOWN' | 'STATE_INVALID';

@@ -1,5 +1,5 @@
 {
-  // Standalone compiler shape for @elysium/hoarding-calico, derived from the
+  // Standalone compiler shape for @trisetide/hoarding-calico, derived from the
   // vendored DSH 0.2.2-rc.5 base. The workspace source aliases ("paths" into
   // dsh/packages) are deliberately absent: every @deepseek-ai/* dependency
   // resolves from its installed npm package. Never add "include"/"files" here;

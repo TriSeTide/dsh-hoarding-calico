@@ -1,7 +1,7 @@
 /**
  * Feishu long-connection adapter and text sender.
  *
- * @module @elysium/hoarding-calico/platforms/feishu
+ * @module @trisetide/hoarding-calico/platforms/feishu
  */
 
 import { createRequire } from 'node:module'

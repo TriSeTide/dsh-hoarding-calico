@@ -1,7 +1,7 @@
 /**
  * NapCat WebUI client, local discovery, and one-click OneBot configuration.
  *
- * @module @elysium/hoarding-calico/platforms/qq-webui
+ * @module @trisetide/hoarding-calico/platforms/qq-webui
  */
 import type { NapCatDiscovery, NapCatInstance, QqLoginStart, QqLoginStatus, QqLoginWait, QqOneClickResult } from '../types.ts';
 interface OneBotNetwork {

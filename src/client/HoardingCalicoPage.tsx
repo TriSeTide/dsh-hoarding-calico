@@ -4,7 +4,7 @@
  * Registered as the Settings → 消息入站 section; the page talks to the Host only
  * through the Hoarding-Calico Remote namespace.
  *
- * @module @elysium/hoarding-calico/client/HoardingCalicoPage
+ * @module @trisetide/hoarding-calico/client/HoardingCalicoPage
  */
 
 import { useEffect, useState, type ReactNode } from 'react'

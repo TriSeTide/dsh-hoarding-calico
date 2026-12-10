@@ -1,7 +1,7 @@
 /**
  * Typed Host failures of the Hoarding-Calico plugin.
  *
- * @module @elysium/hoarding-calico/errors
+ * @module @trisetide/hoarding-calico/errors
  */
 
 /** Stable error codes carried over the Remote channel. */

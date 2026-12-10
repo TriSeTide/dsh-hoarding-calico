@@ -6,7 +6,7 @@
 # session delivery. Secrets live in ctx.credentials, never in this config.
 - insert:
     - id: elysia-hoarding-calico
-      name: '@elysium/hoarding-calico'
+      name: '@trisetide/hoarding-calico'
       config:
         stateDir: !!js dshHomePath('hoarding-calico')
         replyApproval: false

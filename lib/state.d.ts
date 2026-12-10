@@ -4,7 +4,7 @@
  * One JSON file under the plugin home. Writes are serialized and atomic. Secrets
  * are never accepted by this module; callers use `ctx.credentials` separately.
  *
- * @module @elysium/hoarding-calico/state
+ * @module @trisetide/hoarding-calico/state
  */
 import type { ChannelAccount, HoardingCalicoState, InboundRecord, PendingDelivery, RecentConversation, RecentInbound, StandaloneSubscription } from './types.ts';
 /** Limits applied to every persisted collection. */

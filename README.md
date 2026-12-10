@@ -1,4 +1,4 @@
-# @elysium/hoarding-calico
+# @trisetide/hoarding-calico
 
 **显示名：** Elysium/Hoarding-Calico · 掠集之兽
 
@@ -81,7 +81,7 @@ Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCa
 
 ```sh
 # 发布到 npm 之后
-dsh plugin --profile <profile> add @elysium/hoarding-calico@0.1.0
+dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.0
 
 # 直接从 GitHub 安装（仓库内已提交 lib/ 构建产物）
 dsh plugin --profile <profile> add github:TriSeTide/dsh-hoarding-calico
@@ -99,7 +99,7 @@ dsh plugin --profile <profile> add link:/absolute/path/to/dsh-hoarding-calico
 ```yaml
 - insert:
     - id: elysia-hoarding-calico
-      name: '@elysium/hoarding-calico'
+      name: '@trisetide/hoarding-calico'
       config:
         stateDir: !!js dshHomePath('hoarding-calico')
         replyApproval: false

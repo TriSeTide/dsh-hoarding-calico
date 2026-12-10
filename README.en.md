@@ -1,4 +1,4 @@
-# @elysium/hoarding-calico
+# @trisetide/hoarding-calico
 
 **Display name:** Elysium/Hoarding-Calico · 掠集之兽
 
@@ -79,7 +79,7 @@ The plugin owns subscriptions, batching, and the delivery queue, and delivers in
 
 ```sh
 # after an npm release
-dsh plugin --profile <profile> add @elysium/hoarding-calico@0.1.0
+dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.0
 
 # straight from GitHub (lib/ build output is committed)
 dsh plugin --profile <profile> add github:TriSeTide/dsh-hoarding-calico
@@ -97,7 +97,7 @@ dsh plugin --profile <profile> add link:/absolute/path/to/dsh-hoarding-calico
 ```yaml
 - insert:
     - id: elysia-hoarding-calico
-      name: '@elysium/hoarding-calico'
+      name: '@trisetide/hoarding-calico'
       config:
         stateDir: !!js dshHomePath('hoarding-calico')
         replyApproval: false

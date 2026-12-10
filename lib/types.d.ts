@@ -5,7 +5,7 @@
  * crosses the Remote channel or is written to the state document. Secrets are
  * never part of these types.
  *
- * @module @elysium/hoarding-calico/types
+ * @module @trisetide/hoarding-calico/types
  */
 /** Supported external channels. */
 export type Channel = 'feishu' | 'kook' | 'qq';

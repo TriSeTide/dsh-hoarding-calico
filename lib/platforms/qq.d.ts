@@ -1,7 +1,7 @@
 /**
  * NapCat OneBot v11 WebSocket adapter and text sender.
  *
- * @module @elysium/hoarding-calico/platforms/qq
+ * @module @trisetide/hoarding-calico/platforms/qq
  */
 import type { AccountStatus, AttachmentSource, ReplyTarget } from '../types.ts';
 import type { AdapterOptions, DownloadedImage, PlatformAdapter } from './base.ts';

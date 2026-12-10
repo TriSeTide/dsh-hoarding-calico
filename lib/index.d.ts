@@ -1,10 +1,10 @@
 /**
- * Host entry of @elysium/hoarding-calico.
+ * Host entry of @trisetide/hoarding-calico.
  *
  * Mounts the Hoarding-Calico service, registers the single channel_reply tool, and
  * supplies its Chinese display name to the optional tool face.
  *
- * @module @elysium/hoarding-calico
+ * @module @trisetide/hoarding-calico
  */
 import type { Context } from '@deepseek-ai/cordis';
 import z from '@deepseek-ai/schemastery';

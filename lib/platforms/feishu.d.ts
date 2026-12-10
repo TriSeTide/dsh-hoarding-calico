@@ -1,7 +1,7 @@
 /**
  * Feishu long-connection adapter and text sender.
  *
- * @module @elysium/hoarding-calico/platforms/feishu
+ * @module @trisetide/hoarding-calico/platforms/feishu
  */
 import type { AccountStatus, AttachmentSource, ReplyTarget } from '../types.ts';
 import type { AdapterOptions, DownloadedImage, PlatformAdapter } from './base.ts';

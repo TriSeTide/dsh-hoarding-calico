@@ -1,7 +1,7 @@
 /**
  * The single unified channel_reply tool.
  *
- * @module @elysium/hoarding-calico/reply
+ * @module @trisetide/hoarding-calico/reply
  */
 
 import type { Context } from '@deepseek-ai/cordis'

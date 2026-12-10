@@ -1,7 +1,7 @@
 /**
  * Shared platform-adapter contracts and bounded image download.
  *
- * @module @elysium/hoarding-calico/platforms/base
+ * @module @trisetide/hoarding-calico/platforms/base
  */
 import type { ChannelAccount } from '../types.ts';
 import type { HoardingCalicoSecrets } from '../credentials.ts';

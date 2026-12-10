@@ -1,7 +1,7 @@
 /**
  * KOOK Gateway adapter and text sender.
  *
- * @module @elysium/hoarding-calico/platforms/kook
+ * @module @trisetide/hoarding-calico/platforms/kook
  */
 
 import type { AccountStatus, AttachmentSource, ConversationRef, KookAccount, MessageMeta, ReplyTarget } from '../types.ts'

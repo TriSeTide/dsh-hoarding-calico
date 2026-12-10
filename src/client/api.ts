@@ -1,7 +1,7 @@
 /**
  * Browser-side Remote adapter for Hoarding-Calico.
  *
- * @module @elysium/hoarding-calico/client/api
+ * @module @trisetide/hoarding-calico/client/api
  */
 
 import type { ClientConnectionRpc } from '@deepseek-ai/dsh-client-connection/client'

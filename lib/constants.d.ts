@@ -1,7 +1,7 @@
 /**
  * Constants shared by the Hoarding-Calico Host and client halves.
  *
- * @module @elysium/hoarding-calico/constants
+ * @module @trisetide/hoarding-calico/constants
  */
 import type { Channel } from './types.ts';
 /** Stable plugin id used by DaybreakSentinel sources and credential scopes. */

@@ -1,11 +1,11 @@
 /**
- * Host service of @elysium/hoarding-calico.
+ * Host service of @trisetide/hoarding-calico.
  *
  * One service owns account runtimes, the inbound pipeline, the managed
  * DaybreakSentinel bridge, standalone subscription delivery, the reply tool's
  * target validation, and the settings page Remote API.
  *
- * @module @elysium/hoarding-calico/service
+ * @module @trisetide/hoarding-calico/service
  */
 import type { Context } from '@deepseek-ai/cordis';
 import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';

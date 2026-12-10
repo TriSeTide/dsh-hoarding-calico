@@ -1,7 +1,7 @@
 /**
- * Browser half of @elysium/hoarding-calico: the bundle configuration page.
+ * Browser half of @trisetide/hoarding-calico: the bundle configuration page.
  *
- * @module @elysium/hoarding-calico/client
+ * @module @trisetide/hoarding-calico/client
  */
 
 import type { Context } from '@deepseek-ai/cordis'

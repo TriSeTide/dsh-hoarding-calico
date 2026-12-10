@@ -5,7 +5,7 @@
  * reply-target JSON object. The rest of the pipeline adds admitted image
  * blocks after this text.
  *
- * @module @elysium/hoarding-calico/inbound
+ * @module @trisetide/hoarding-calico/inbound
  */
 
 import type { AdmittedPromptContentPart } from '@deepseek-ai/dsh-attachment'
