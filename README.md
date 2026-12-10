@@ -79,7 +79,7 @@ Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCa
 
 ```sh
 # 发布到 npm 之后
-dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.1
+dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.2
 
 # 直接从 GitHub 安装（仓库内已提交 lib/ 构建产物）
 dsh plugin --profile <profile> add github:TriSeTide/dsh-hoarding-calico
