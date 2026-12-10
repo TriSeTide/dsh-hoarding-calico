@@ -79,7 +79,7 @@ The plugin owns subscriptions, batching, and the delivery queue, and delivers in
 
 ```sh
 # after an npm release
-dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.0
+dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.1
 
 # straight from GitHub (lib/ build output is committed)
 dsh plugin --profile <profile> add github:TriSeTide/dsh-hoarding-calico

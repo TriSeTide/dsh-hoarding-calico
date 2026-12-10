@@ -1,7 +1,7 @@
 {
   "name": "@trisetide/hoarding-calico",
   "description": "Elysium/Hoarding-Calico (掠集之兽): unified Feishu / KOOK / QQ(NapCat) inbound messages, one channel_reply tool, managed and standalone modes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
