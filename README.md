@@ -71,8 +71,8 @@ Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCa
 
 | 项 | 要求 |
 |---|---|
-| DSH | `>=0.2.2-rc.5 <0.3.0`（`engines.dsh`） |
-| Node.js | `>=24.9.0`（`engines.node`） |
+| DSH | `^0.3.0-rc.2`（`engines.dsh`） |
+| Node.js | `^24.22.3 || >=26.13.1`（`engines.node`） |
 | 必备服务 | `attachments`、`credentials` |
 | 可选服务 | `sessionController`/`sessionQuery`（投递与会话选择） |
 | 网络 | 可访问飞书开放平台 / KOOK API；QQ 需要本机运行 NapCat |
@@ -83,7 +83,7 @@ Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCa
 
 ```sh
 # 发布到 npm 之后
-dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.3
+dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.4
 
 # 直接从 GitHub 安装（仓库内已提交 lib/ 构建产物）
 dsh plugin --profile <profile> add github:TriSeTide/dsh-hoarding-calico

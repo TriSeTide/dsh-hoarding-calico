@@ -71,8 +71,8 @@ The plugin owns subscriptions, batching, and the delivery queue, and delivers in
 
 | Item | Requirement |
 |---|---|
-| DSH | `>=0.2.2-rc.5 <0.3.0` |
-| Node.js | `>=24.9.0` |
+| DSH | `^0.3.0-rc.2` |
+| Node.js | `^24.22.3 || >=26.13.1` |
 | Required services | `attachments`, `credentials` |
 | Optional services | `sessionController` / `sessionQuery` (delivery and session picker) |
 | Network | Reachable Feishu Open Platform / KOOK API; a local NapCat for QQ |
@@ -81,7 +81,7 @@ The plugin owns subscriptions, batching, and the delivery queue, and delivers in
 
 ```sh
 # after an npm release
-dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.3
+dsh plugin --profile <profile> add @trisetide/hoarding-calico@0.1.4
 
 # straight from GitHub (lib/ build output is committed)
 dsh plugin --profile <profile> add github:TriSeTide/dsh-hoarding-calico
