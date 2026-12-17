@@ -71,7 +71,7 @@ The plugin owns subscriptions, batching, and the delivery queue, and delivers in
 
 | Item | Requirement |
 |---|---|
-| DSH | `^0.3.0-rc.2` |
+| DSH | `^0.3.0-rc.3` |
 | Node.js | `^24.22.3 || >=26.13.1` |
 | Required services | `attachments`, `credentials` |
 | Optional services | `sessionController` / `sessionQuery` (delivery and session picker) |

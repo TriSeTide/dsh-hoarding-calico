@@ -71,7 +71,7 @@ Hoarding-Calico 是一个 DSH 插件，在本机连接飞书、KOOK 和 QQ(NapCa
 
 | 项 | 要求 |
 |---|---|
-| DSH | `^0.3.0-rc.2`（`engines.dsh`） |
+| DSH | `^0.3.0-rc.3`（`engines.dsh`） |
 | Node.js | `^24.22.3 || >=26.13.1`（`engines.node`） |
 | 必备服务 | `attachments`、`credentials` |
 | 可选服务 | `sessionController`/`sessionQuery`（投递与会话选择） |
