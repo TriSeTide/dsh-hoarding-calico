@@ -280,7 +280,7 @@ export class HoardingCalicoStore {
   async seen(key: string, ttlMs: number, now = Date.now()): Promise<boolean> {
     const state = await this.read()
     const at = state.dedupe[key]
-    return at !== undefined && now - at <= ttlMs
+    return at !== undefined && now - at < ttlMs
   }
 
   /** Remember one replyable inbound target. */
